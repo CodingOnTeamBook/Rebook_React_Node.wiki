@@ -153,3 +153,42 @@ router.post('/updateText', (req: Request, res: Response) => {
   });
 });
 ```
+
+
+# client-에서 다시 보여주기
+서버쪽에서는 파일 path만 알려줌.
+```javascript
+const Description = styled.div`
+  & h1,
+  h2,
+  h3,
+  h4,
+  ul,
+  ol,
+  li,
+  blockquote,
+  em,
+  a {
+    margin: revert;
+    padding: revert;
+    border: revert;
+    font-size: revert;
+    font: revert;
+    vertical-align: revert;
+    list-style: revert;
+  }
+  & blockquote {
+    border-left: 4px solid #ccc;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    padding-left: 16px;
+  }
+  & h1 {
+    font-size: 2em;
+  }
+  & h2 {
+    font-size: 1.5em;
+  }
+`;
+<Description dangerouslySetInnerHTML={{ __html: info }} />
+```
